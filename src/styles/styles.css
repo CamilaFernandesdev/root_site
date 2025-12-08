@@ -1,0 +1,70 @@
+:root {
+  --color-background: #f6f6f4;
+  --color-foreground: #242321;
+  --color-muted: #6e6c68;
+  --color-terra: #c57a5b;
+  --color-terra-soft: #d68a6e;
+  --color-amber: #f2c572;
+  --color-offwhite: #faf8f5;
+  --color-card-border: rgba(197, 122, 91, 0.14);
+  --font-base: "Manrope", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --max-width: 1200px;
+  --transition: 220ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-base);
+  font-weight: 300;
+  background: var(--color-background);
+  color: var(--color-foreground);
+  -webkit-font-smoothing: antialiased;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: auto 5% -120px 5%;
+  height: 200px;
+  background: radial-gradient(
+    circle at center,
+    rgba(242, 197, 114, 0.15),
+    rgba(242, 197, 114, 0)
+  );
+  pointer-events: none;
+  z-index: -1;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
